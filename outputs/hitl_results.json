@@ -1,0 +1,23 @@
+[
+  {
+    "scenario": "approve",
+    "interrupted": true,
+    "tool_executed": true,
+    "booking_status": "cancelled",
+    "answer": "HITL approve/edit: {\n  \"ok\": true,\n  \"booking_id\": \"BK-1001\",\n  \"old_status\": \"confirmed\",\n  \"new_status\": \"cancelled\",\n  \"reason\": \"Підтверджено оператором після HITL\",\n  \"updated_at\": \"2026-12-23T13:33:35.985413+00:00\",\n  \"booking\": {\n    \"booking_id\": \"BK-1001\",\n    \"city\": \"Львів\",\n    \"hotel_name\": \"Hotel Lviv\",\n    \"check_in\": \"2026-05-10\",\n    \"nights\": 2,\n    \"guests\": 1,\n    \"total\": 3200.0,\n    \"currency\": \"UAH\",\n    \"status\": \"cancelled\",\n    \"payment_id\": \"PAY-1001\"\n  }\n}"
+  },
+  {
+    "scenario": "reject",
+    "interrupted": true,
+    "tool_executed": false,
+    "booking_status": "confirmed",
+    "answer": "Ризикову дію update_booking_status відхилено. Tool НЕ виконано. Причина: Клієнт ще думає"
+  },
+  {
+    "scenario": "edit",
+    "interrupted": true,
+    "tool_executed": true,
+    "booking_status": "refund_requested",
+    "answer": "HITL approve/edit: {\n  \"ok\": true,\n  \"booking_id\": \"BK-1001\",\n  \"old_status\": \"confirmed\",\n  \"new_status\": \"refund_requested\",\n  \"reason\": \"Клієнт просить повернення, не скасування\",\n  \"updated_at\": \"2026-12-23T13:33:56.437804+00:00\",\n  \"booking\": {\n    \"booking_id\": \"BK-1001\",\n    \"city\": \"Львів\",\n    \"hotel_name\": \"Hotel Lviv\",\n    \"check_in\": \"2026-05-10\",\n    \"nights\": 2,\n    \"guests\": 1,\n    \"total\": 3200.0,\n    \"currency\": \"UAH\",\n    \"status\": \"refund_requested\",\n    \"payment_id\": \"PAY-1001\"\n  }\n}"
+  }
+]

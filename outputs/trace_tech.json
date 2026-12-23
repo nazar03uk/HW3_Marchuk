@@ -1,0 +1,101 @@
+{
+  "run": "demo-tech",
+  "backend": "langsmith",
+  "duration_sec": 26.939,
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 0.352,
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "supervisor",
+      "ts": 7.307,
+      "action": "tech",
+      "reasoning": "Запит стосується транспортного маршруту та прогнозу погоди, що належить до компетенції технічного агента."
+    },
+    {
+      "name": "react_step",
+      "ts": 8.459,
+      "agent": "tech",
+      "done": false,
+      "tool": "get_transport_options"
+    },
+    {
+      "name": "local_tool",
+      "ts": 8.906,
+      "agent": "tech",
+      "tool": "get_transport_options",
+      "args": {
+        "from": "Київ",
+        "to": "Львів"
+      },
+      "result": "Помилка валідації get_transport_options: 4 validation errors for TransportInput\norigin\n  Field required [type=missing, input_value={'from': 'Київ', 'to': 'Львів'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ndestination\n  Field required [type=missing, input_value={'from': 'Київ', 'to': 'Львів'}, input_type=dict]\n    For further information visit ht"
+    },
+    {
+      "name": "react_step",
+      "ts": 15.253,
+      "agent": "tech",
+      "done": false,
+      "tool": "get_transport_options"
+    },
+    {
+      "name": "local_tool",
+      "ts": 15.69,
+      "agent": "tech",
+      "tool": "get_transport_options",
+      "args": {
+        "origin": "Київ",
+        "destination": "Львів"
+      },
+      "result": "Маршрут Київ → Львів: ~540 км, пасажирів: 1.\n1. Потяг: ~7.7 год, 864 грн за всіх.\n2. Автобус: ~9.0 год, 702 грн за всіх.\n3. Авто: ~7.2 год, ~2430 грн пальне на всю компанію."
+    },
+    {
+      "name": "react_step",
+      "ts": 18.384,
+      "agent": "tech",
+      "done": false,
+      "tool": "get_weather_forecast"
+    },
+    {
+      "name": "local_tool",
+      "ts": 18.815,
+      "agent": "tech",
+      "tool": "get_weather_forecast",
+      "args": {
+        "city": "Львів",
+        "days": 2
+      },
+      "result": "Прогноз для міста Львів на 2 дн.:\nБазова температура: 2°C, Дощ.\nВітер: 7 м/с, ймовірність опадів: 70%.\nДень 1: 2°C, Дощ.\nДень 2: 3°C, Дощ.\nПорада: Варто взяти теплу куртку і водонепроникне взуття."
+    },
+    {
+      "name": "react_step",
+      "ts": 23.021,
+      "agent": "tech",
+      "done": true,
+      "tool": null
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 23.472,
+      "chars": 521
+    },
+    {
+      "name": "final",
+      "ts": 23.919,
+      "answer": "Дістатися з Києва до Львова можна такими способами (відстань близько 540 км):\n1. Потяг: приблизно 7.7 годин у дорозі, вартість — 864 грн.\n2. Автобус: приблизно 9.0 годин у дорозі, вартість — 702 грн.\n3. Автомобіль: приблизно 7.2 годин у дорозі, витрати на пальне становлять близько 2430 грн.\n\nПрогноз погоди у Львові на найближчі 2 дні:\n- Очікується дощ, базова температура — 2°C.\n- Вітер: 7 м/с, ймо",
+      "agent": "tech"
+    }
+  ],
+  "langsmith": {
+    "run_id": "e68b595b-eb4d-4e6b-9f11-48546a03ac3f",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/e68b595b-eb4d-4e6b-9f11-48546a03ac3f?poll=true",
+    "project": "hw3-mas-production"
+  }
+}

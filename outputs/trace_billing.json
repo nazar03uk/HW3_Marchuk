@@ -1,0 +1,63 @@
+{
+  "run": "demo-billing",
+  "backend": "langsmith",
+  "duration_sec": 25.175,
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 1.505,
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "supervisor",
+      "ts": 3.152,
+      "action": "billing",
+      "reasoning": "Запит містить перевірку оплати за номером PAY-1001 та розрахунок бюджету подорожі."
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 5.284,
+      "agent": "billing",
+      "tool": "check_payment",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 7.624,
+      "agent": "billing",
+      "tool": "check_payment",
+      "args": {
+        "payment_id": "PAY-1001"
+      },
+      "result": "{\n  \"payment_id\": \"PAY-1001\",\n  \"booking_id\": \"BK-1001\",\n  \"status\": \"completed\",\n  \"amount\": 3200.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+    },
+    {
+      "name": "billing_done",
+      "ts": 21.803,
+      "steps": 2
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 22.247,
+      "chars": 298
+    },
+    {
+      "name": "final",
+      "ts": 22.696,
+      "answer": "Оплата PAY-1001 успішно завершена (status: completed), сума — 3200.0 UAH (Visa *4242).\n\nОрієнтовний стандартний бюджет на 3 дні у Львові для двох:\n* Проживання: 6930 грн\n* Харчування: 3780 грн\n* Локальний транспорт: 1890 грн\n* **Разом без міжміського проїзду:** 12600 грн (6300 грн на одну людину).",
+      "agent": "billing"
+    }
+  ],
+  "langsmith": {
+    "run_id": "65d2ef8b-6ddc-49ef-9613-fd9c0aac2a9a",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/65d2ef8b-6ddc-49ef-9613-fd9c0aac2a9a?poll=true",
+    "project": "hw3-mas-production"
+  }
+}

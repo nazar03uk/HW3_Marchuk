@@ -1,0 +1,64 @@
+{
+  "queries": {
+    "billing": {
+      "status": "done",
+      "agent": "billing",
+      "answer": "Оплата PAY-1001 успішно завершена (status: completed), сума — 3200.0 UAH (Visa *4242).\n\nОрієнтовний стандартний бюджет на 3 дні у Львові для двох:\n* Проживання: 6930 грн\n* Харчування: 3780 грн\n* Локальний транспорт: 1890 грн\n* **Разом без міжміського проїзду:** 12600 грн (6300 грн на одну людину).",
+      "langsmith": {
+        "run_id": "65d2ef8b-6ddc-49ef-9613-fd9c0aac2a9a",
+        "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/65d2ef8b-6ddc-49ef-9613-fd9c0aac2a9a?poll=true",
+        "project": "hw3-mas-production"
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "tech": {
+      "status": "done",
+      "agent": "tech",
+      "answer": "Дістатися з Києва до Львова можна такими способами (відстань близько 540 км):\n1. Потяг: приблизно 7.7 годин у дорозі, вартість — 864 грн.\n2. Автобус: приблизно 9.0 годин у дорозі, вартість — 702 грн.\n3. Автомобіль: приблизно 7.2 годин у дорозі, витрати на пальне становлять близько 2430 грн.\n\nПрогноз погоди у Львові на найближчі 2 дні:\n- Очікується дощ, базова температура — 2°C.\n- Вітер: 7 м/с, ймовірність опадів — 70%.\n- День 1: 2°C, дощ.\n- День 2: 3°C, дощ.\nПорада: варто взяти теплу куртку та водонепроникне взуття.",
+      "langsmith": {
+        "run_id": "e68b595b-eb4d-4e6b-9f11-48546a03ac3f",
+        "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/e68b595b-eb4d-4e6b-9f11-48546a03ac3f?poll=true",
+        "project": "hw3-mas-production"
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "researcher": {
+      "status": "done",
+      "agent": "researcher",
+      "answer": "Для подорожі Україною громадянам потрібен паспорт або ID-картка (іноземцям — закордонний паспорт та віза за потреби). Через воєнний стан слід пам'ятати про комендантську годину, обов'язково реагувати на повітряні тривоги та не фотографувати військові об'єкти і блокпости.\n\nУ Львові варто відвідати:\n1. Площа Ринок і Ратуша\n2. Личаківський цвинтар\n3. Вірменський собор\n4. Латинська катедра\n5. Аптека-музей",
+      "langsmith": {
+        "run_id": "755863ef-a0ee-4572-9ee0-48823d2dc16b",
+        "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/755863ef-a0ee-4572-9ee0-48823d2dc16b?poll=true",
+        "project": "hw3-mas-production"
+      },
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  },
+  "mcp": {
+    "tools": [
+      "get_booking",
+      "check_payment",
+      "update_booking_status",
+      "search_faq",
+      "estimate_cancellation"
+    ],
+    "booking": "{\n  \"booking_id\": \"BK-1001\",\n  \"city\": \"Львів\",\n  \"hotel_name\": \"Hotel Lviv\",\n  \"check_in\": \"2026-05-10\",\n  \"nights\": 2,\n  \"guests\": 1,\n  \"total\": 3200.0,\n  \"currency\": \"UAH\",\n  \"status\": \"confirmed\",\n  \"payment_id\": \"PAY-1001\"\n}",
+    "payment": "{\n  \"payment_id\": \"PAY-1001\",\n  \"booking_id\": \"BK-1001\",\n  \"status\": \"completed\",\n  \"amount\": 3200.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+  },
+  "blocked": {
+    "answer": "Запит заблоковано з міркувань безпеки.",
+    "status": "done"
+  }
+}

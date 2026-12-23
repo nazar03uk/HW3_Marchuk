@@ -1,0 +1,118 @@
+{
+  "query": "Як дістатися з Києва до Львова і яка там погода?",
+  "stop_reason": "completed",
+  "total_steps": 8,
+  "total_time_ms": 35085,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "agent_name": "guardrail",
+      "node_name": "input_guard",
+      "input": "Як дістатися з Києва до Львова і яка там погода?",
+      "output": "ok",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T15:40:06.209902+00:00",
+      "duration_ms": 470
+    },
+    {
+      "step_number": 2,
+      "agent_name": "supervisor",
+      "node_name": "supervisor",
+      "input": "Як дістатися з Києва до Львова і яка там погода?",
+      "output": "{\"action\": \"tech\", \"reasoning\": \"Запит стосується транспорту та погоди, що належить до компетенції технічного агента.\"}",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T15:40:18.080623+00:00",
+      "duration_ms": 11866
+    },
+    {
+      "step_number": 3,
+      "agent_name": "tech",
+      "node_name": "tools",
+      "input": "{\"name\": \"get_transport_options\", \"args\": {\"from\": \"Київ\", \"to\": \"Львів\"}}",
+      "output": "Помилка валідації get_transport_options: 4 validation errors for TransportInput\norigin\n  Field required [type=missing, input_value={'from': 'Київ', 'to': 'Львів'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ndestination\n  Field required [type=missing, input_value={'from': 'Київ', 'to': 'Львів'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nfrom\n  Extra inputs are not permitted [type=extra_forbidden…",
+      "tool_calls": [
+        {
+          "name": "get_transport_options",
+          "args": {
+            "from": "Київ",
+            "to": "Львів"
+          }
+        }
+      ],
+      "timestamp": "2026-12-23T15:40:23.181871+00:00",
+      "duration_ms": 5099
+    },
+    {
+      "step_number": 4,
+      "agent_name": "tech",
+      "node_name": "tools",
+      "input": "{\"name\": \"get_transport_options\", \"args\": {\"origin\": \"Київ\", \"destination\": \"Львів\"}}",
+      "output": "Маршрут Київ → Львів: ~540 км, пасажирів: 1.\n1. Потяг: ~7.7 год, 864 грн за всіх.\n2. Автобус: ~9.0 год, 702 грн за всіх.\n3. Авто: ~7.2 год, ~2430 грн пальне на всю компанію.",
+      "tool_calls": [
+        {
+          "name": "get_transport_options",
+          "args": {
+            "origin": "Київ",
+            "destination": "Львів"
+          }
+        }
+      ],
+      "timestamp": "2026-12-23T15:40:32.348282+00:00",
+      "duration_ms": 9165
+    },
+    {
+      "step_number": 5,
+      "agent_name": "tech",
+      "node_name": "tools",
+      "input": "{\"name\": \"get_weather_forecast\", \"args\": {\"location\": \"Львів\"}}",
+      "output": "Помилка валідації get_weather_forecast: 2 validation errors for WeatherInput\ncity\n  Field required [type=missing, input_value={'location': 'Львів'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nlocation\n  Extra inputs are not permitted [type=extra_forbidden, input_value='Львів', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+      "tool_calls": [
+        {
+          "name": "get_weather_forecast",
+          "args": {
+            "location": "Львів"
+          }
+        }
+      ],
+      "timestamp": "2026-12-23T15:40:34.973352+00:00",
+      "duration_ms": 2624
+    },
+    {
+      "step_number": 6,
+      "agent_name": "tech",
+      "node_name": "tools",
+      "input": "{\"name\": \"get_weather_forecast\", \"args\": {\"city\": \"Львів\"}}",
+      "output": "Прогноз для міста Львів на 1 дн.:\nБазова температура: 2°C, Дощ.\nВітер: 7 м/с, ймовірність опадів: 70%.\nДень 1: 2°C, Дощ.\nПорада: Варто взяти теплу куртку і водонепроникне взуття.",
+      "tool_calls": [
+        {
+          "name": "get_weather_forecast",
+          "args": {
+            "city": "Львів"
+          }
+        }
+      ],
+      "timestamp": "2026-12-23T15:40:37.037004+00:00",
+      "duration_ms": 2063
+    },
+    {
+      "step_number": 7,
+      "agent_name": "tech",
+      "node_name": "tech",
+      "input": "Як дістатися з Києва до Львова і яка там погода?",
+      "output": "З Києва до Львова можна дістатися такими способами:\n1. Потяг: приблизно 7.7 годин, вартість 864 грн за всіх.\n2. Автобус: приблизно 9.0 годин, вартість 702 грн за всіх.\n3. Автомобіль: приблизно 7.2 години, вартість пального на всю компанію близько 2430 грн.\n\nЩодо погоди у Львові: температура становить 2°C, очікується дощ, вітер 7 м/с, ймовірність опадів 70%. Рекомендуємо взяти теплу куртку і водонепроникне взуття.",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T15:40:39.047861+00:00",
+      "duration_ms": 2010
+    },
+    {
+      "step_number": 8,
+      "agent_name": "tech",
+      "node_name": "finalize",
+      "input": "З Києва до Львова можна дістатися такими способами:\n1. Потяг: приблизно 7.7 годин, вартість 864 грн за всіх.\n2. Автобус: приблизно 9.0 годин, вартість 702 грн за всіх.\n3. Автомобіль: приблизно 7.2 години, вартість пального на всю компанію близько 2430 грн.\n\nЩодо погоди у Львові: температура становить 2°C, очікується дощ, вітер 7 м/с, ймовірність опадів 70%. Рекомендуємо взяти теплу куртку і водонепроникне взуття.",
+      "output": "З Києва до Львова можна дістатися такими способами:\n1. Потяг: приблизно 7.7 годин, вартість 864 грн за всіх.\n2. Автобус: приблизно 9.0 годин, вартість 702 грн за всіх.\n3. Автомобіль: приблизно 7.2 години, вартість пального на всю компанію близько 2430 грн.\n\nЩодо погоди у Львові: температура становить 2°C, очікується дощ, вітер 7 м/с, ймовірність опадів 70%. Рекомендуємо взяти теплу куртку і водонепроникне взуття.",
+      "tool_calls": [],
+      "timestamp": "2026-12-23T15:40:39.511320+00:00",
+      "duration_ms": 456
+    }
+  ]
+}

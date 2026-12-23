@@ -1,0 +1,81 @@
+{
+  "run": "demo-researcher",
+  "backend": "langsmith",
+  "duration_sec": 10.915,
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 0.333,
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "supervisor",
+      "ts": 1.582,
+      "action": "researcher",
+      "reasoning": "Запит стосується правил безпеки, необхідних документів та рекомендацій щодо огляду пам'яток, що належить до компетенції researcher."
+    },
+    {
+      "name": "react_step",
+      "ts": 3.75,
+      "agent": "researcher",
+      "done": false,
+      "tool": "search_knowledge"
+    },
+    {
+      "name": "local_tool",
+      "ts": 4.26,
+      "agent": "researcher",
+      "tool": "search_knowledge",
+      "args": {
+        "query": "правила безпеки та документи для подорожі Україною"
+      },
+      "result": "[doc_entry_rules] Для внутрішніх подорожей Україною громадянам достатньо паспорта або ID-картки. Під час воєнного стану в окремих областях діють комендантська година та блокпости, тому варто перевіряти місцеві обмеження перед виїздом. Іноземцям потрібен закордонний паспорт і, залежно від країни, віза або безвізовий режим. Зберігайте копії документів окремо від оригіналів.\n---\n[doc_budget_tips] Еко"
+    },
+    {
+      "name": "react_step",
+      "ts": 5.64,
+      "agent": "researcher",
+      "done": false,
+      "tool": "find_attractions"
+    },
+    {
+      "name": "local_tool",
+      "ts": 6.114,
+      "agent": "researcher",
+      "tool": "find_attractions",
+      "args": {
+        "city": "Львів"
+      },
+      "result": "Локації в місті Львів (категорія: all):\n1. Площа Ринок і Ратуша — history, ~2 год, 50 грн\n2. Личаківський цвинтар — history, ~2 год, 80 грн\n3. Вірменський собор — history, ~1 год, 70 грн\n4. Латинська катедра — history, ~1 год, 60 грн\n5. Аптека-музей — museum, ~1 год, 100 грн"
+    },
+    {
+      "name": "react_step",
+      "ts": 7.599,
+      "agent": "researcher",
+      "done": true,
+      "tool": null
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 8.034,
+      "chars": 404
+    },
+    {
+      "name": "final",
+      "ts": 8.522,
+      "answer": "Для подорожі Україною громадянам потрібен паспорт або ID-картка (іноземцям — закордонний паспорт та віза за потреби). Через воєнний стан слід пам'ятати про комендантську годину, обов'язково реагувати на повітряні тривоги та не фотографувати військові об'єкти і блокпости.\n\nУ Львові варто відвідати:\n1. Площа Ринок і Ратуша\n2. Личаківський цвинтар\n3. Вірменський собор\n4. Латинська катедра\n5. Аптека-м",
+      "agent": "researcher"
+    }
+  ],
+  "langsmith": {
+    "run_id": "755863ef-a0ee-4572-9ee0-48823d2dc16b",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/fcc14652-dee0-4c41-9329-80ec5d5c4304/r/755863ef-a0ee-4572-9ee0-48823d2dc16b?poll=true",
+    "project": "hw3-mas-production"
+  }
+}

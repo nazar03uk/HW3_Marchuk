@@ -1,0 +1,15 @@
+langgraph==1.2.20
+langgraph-checkpoint-sqlite==3.2.0
+langchain==1.4.9
+langchain-core==1.9.5
+langchain-google-genai==4.6.0
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+crewai==1.15.54
+chromadb==1.5.9
+sentence-transformers==6.3.0
+langsmith==0.18.0
+pydantic==2.14.3
+python-dotenv==1.2.4
+pytest==8.4.2
+pytest-asyncio==1.5.0
